@@ -107,6 +107,23 @@
     .card a:hover { text-decoration: underline; }
 
     .subhead { margin: 42px 0 16px; color: #eee9ff; font-size: 1.35rem; }
+    #research { scroll-margin-top: 35px; }
+    .reading-note {
+      padding: 25px 28px; margin: 16px 0 30px;
+      border: 1px solid rgba(181,140,255,.35);
+      border-radius: 20px;
+      background: linear-gradient(120deg, rgba(93,62,151,.20), rgba(13,37,56,.75));
+    }
+    .reading-note p { color: var(--muted); margin: 8px 0 0; }
+    .reading-note strong { color: #f3eaff; }
+    .topic-head { color: #e4d6ff; margin: 34px 0 14px; font-size: 1.08rem; font-weight: 650; }
+    .project-card { display: flex; flex-direction: column; min-height: 100%; }
+    .project-card p { flex: 1; }
+    .status { display: inline-flex; margin: 12px 0 2px; padding: 3px 9px;
+      border: 1px solid rgba(181,140,255,.3); border-radius: 999px;
+      font-size: .73rem; letter-spacing: .04em; color: #dbccff;
+      background: rgba(181,140,255,.07); width: fit-content; }
+    .project-links { font-size: .91rem; margin-top: 12px !important; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
 
     .course-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
@@ -139,15 +156,16 @@
         <div class="hero-inner">
           <h1>Eklavya Tyagi</h1>
           <p class="lead">
-            Master's student in Computer Science at the <strong>University of Illinois Urbana-Champaign</strong>, with interests in AI security, agentic systems, machine learning, and systems research.<br>
-            Currently researching real-world AI-agent security and building products at the intersection of generative AI and search.
+            Master's student in Computer Science at the <strong>University of Illinois Urbana-Champaign</strong>, working across AI security, multi-agent systems, machine learning, and systems research.<br>
+            I love diving into new research papers, understanding how cutting-edge ideas work, and turning the most interesting questions into experiments and real products.
           </p>
           <div class="actions">
-            <a class="pill" href="#work">Work <span class="arrow">›</span></a>
+            <a class="pill" href="#work">Experience <span class="arrow">›</span></a>
+            <a class="pill" href="#research">Recent Research <span class="arrow">›</span></a>
             <a class="pill" href="#courses">Courses <span class="arrow">›</span></a>
             <a class="pill" href="#contact">Contact <span class="arrow">›</span></a>
           </div>
-          <div class="micro">Computer Science · AI Security · Systems · Machine Learning</div>
+          <div class="micro">AI Security · LLM Inference · Multi-Agent Systems · Human-Centered ML</div>
         </div>
       </div>
     </section>
@@ -156,19 +174,19 @@
       <div class="wrap">
         <div class="section-kicker">Work</div>
         <h2>Research & Experience</h2>
-        <p class="section-intro">A mix of AI security research, scientific AI systems, game/simulation engineering, and product building.</p>
+        <p class="section-intro">Research, engineering, and product work—from studying how AI agents fail to building systems that people can actually use.</p>
 
         <div class="stack">
           <article class="card">
             <div class="card-top">
               <div>
-                <h3>System Security Foundations Lab — University of Illinois Urbana-Champaign</h3>
-                <div class="role">Student Researcher · Prof. Luyi Xing</div>
+                <h3>LLM & Agent Security Research</h3>
+                <div class="role">Student Researcher · Advised by Prof. Luyi Xing (Indiana University)</div>
               </div>
               <div class="meta">May 2026 – Present</div>
             </div>
-            <p>Conducting AI security research on Agent Data Injection and trust-boundary failures in real-world agent systems. Contributed implementation work, vulnerability case studies, proof-of-concept development, attack analysis, and mitigations to the published Agent Data Injection research.</p>
-            <p><a href="https://arxiv.org/html/2607.05120v1" target="_blank" rel="noreferrer">Read the paper →</a></p>
+            <p>Investigating ADI and trust-boundary failures in LLM agents: when attacker-controlled metadata, tool responses, or apparent conversation history are treated as trusted context. Developed attack scenarios and proof-of-concept exploits against real agent workflows; now exploring cross-modal prompt injection in multimodal model-serving pipelines.</p>
+            <p><a href="https://arxiv.org/html/2607.05120v1" target="_blank" rel="noreferrer">Related research preprint →</a></p>
           </article>
 
           <article class="card">
@@ -194,12 +212,85 @@
           </article>
         </div>
 
-        <h3 class="subhead">Projects</h3>
+
+        <div id="research">
+          <div class="section-kicker" style="margin-top:58px">Recent work · 2026</div>
+          <h3 class="subhead" style="margin-top:6px">Research &amp; experiments</h3>
+          <p class="section-intro">A selection of recent research, technical investigations, and class projects. I mark ongoing studies and proposals as such; not every interesting question has a finished answer yet.</p>
+
+          <div class="reading-note">
+            <div class="section-kicker">How I learn</div>
+            <h3>Curious across disciplines, rigorous in experiments.</h3>
+            <p>I genuinely enjoy reading papers on <strong>cutting-edge research</strong>—especially LLM security, model serving, distributed systems, recommendation systems, HCI, and computational social science. I like tracing a result back to the underlying mechanism, comparing approaches, then building a small experiment or prototype to test what I learned.</p>
+          </div>
+
+          <h4 class="topic-head">AI security &amp; trust boundaries</h4>
+          <div class="grid">
+            <article class="card project-card">
+              <h3>NLIP Guard — Securing Agent-to-Agent Communication</h3>
+              <div class="role">Multi-agent security · Research design</div>
+              <span class="status">Proposed evaluation</span>
+              <p>Designed an experiment in which agents exchange email records over NLIP and a forged message attempts to gain authority. The study compares spotlighting, a typed-data and provenance guard, and dual-LLM quarantine, measuring unauthorized actions, false authority, benign task completion, and overhead.</p>
+            </article>
+            <article class="card project-card">
+              <h3>Pre-Execution Detection &amp; Repair of Malicious Agent Skills</h3>
+              <div class="role">Agent skills · Behavioral verification</div>
+              <span class="status">Research proposal</span>
+              <p>Developing a research design for identifying malicious behavior hidden inside otherwise legitimate agent skills. The proposed approach combines static triage, behavior slicing, sandboxed execution, deterministic assertions, and minimal repair. A planned 50-pair benchmark isolates subtle changes in destinations, data flow, guards, and operation ordering.</p>
+            </article>
+            <article class="card project-card">
+              <h3>llama.cpp Memory-Safety Case Studies</h3>
+              <div class="role">LLM serving security · C/C++ analysis</div>
+              <span class="status">Technical investigation</span>
+              <p>Studied and reproduced three reported bugs in multimodal preprocessing paths: a stack buffer overflow in MiniCPM-V image encoding and integer-overflow issues affecting Granite Speech and dots.ocr. Traced how model metadata and input dimensions reach memory-unsafe operations in inference-engine code.</p>
+            </article>
+          </div>
+
+          <h4 class="topic-head">LLM systems &amp; multi-agent reasoning</h4>
+          <div class="grid">
+            <article class="card project-card">
+              <h3>RepoBridge — Repository-Scale Multi-Agent Reasoning</h3>
+              <div class="role">CS 527 · Collaborative research project</div>
+              <span class="status">In progress</span>
+              <p>Designing a system to help coding agents work across large repositories when relevant evidence spans files, call chains, traces, and tests. RepoBridge uses persistent shared repository context, specialized context-discovery agents, structured NLIP communication, and a verification loop for debugging, optimization, and concurrency tasks.</p>
+            </article>
+            <article class="card project-card">
+              <h3>Inside LLM Inference Engines</h3>
+              <div class="role">Systems deep dive · Literature &amp; implementation study</div>
+              <span class="status">Ongoing learning</span>
+              <p>Studying the architectures of Ollama, vLLM, SGLang, and llama.cpp: tokenization, scheduling, GPU execution, KV-cache management, prefill versus decode, batching, prefix caching, quantization, and speculative decoding. The goal is to connect serving-performance tradeoffs to concrete implementation details and potential failure modes.</p>
+            </article>
+          </div>
+
+          <h4 class="topic-head">Human-centered ML, networks &amp; experimentation</h4>
+          <div class="grid">
+            <article class="card project-card">
+              <h3>Hook, Hold, Swipe — Attention in Short-Form Video</h3>
+              <div class="role">CS 598 · Collaborative user-study research</div>
+              <span class="status">Study design in progress</span>
+              <p>Studying when viewers change their minds about continuing a short video and how narrative structure shapes retention. Designing controlled studies around continuation choices, early versus delayed payoff, and consecutive versus dispersed semantic content clusters, with implications for feed recommendations and prefetching.</p>
+            </article>
+            <article class="card project-card">
+              <h3>Network-Aware Activity Partner Discovery</h3>
+              <div class="role">Human-centered product research · CS 527</div>
+              <span class="status">Research &amp; prototype plan</span>
+              <p>Exploring how people find compatible partners for sports, games, studying, and projects. The proposed platform combines activity-specific signals such as skill, availability, and location with plan discovery and coordination. The study plan includes surveys, interviews, a Figma prototype, and usability measures such as trust and task completion.</p>
+            </article>
+            <article class="card project-card">
+              <h3>Social Networks, Creator Incentives &amp; Ranking</h3>
+              <div class="role">Computational social science · CS 470</div>
+              <span class="status">Experimental analysis</span>
+              <p>Ran Python simulations to study friendship formation and homophily, social influence, signed ties, and creator-strategy incentives on different feed designs. Also examined similarity-based ranking and PageRank fairness. Compared alternative mechanisms using repeated runs, controlled baselines, numerical measures, and visual analysis.</p>
+            </article>
+          </div>
+        </div>
+
+        <h3 class="subhead">Other projects &amp; products</h3>
         <div class="grid">
           <article class="card">
             <h3>Coren</h3>
-            <div class="role">Founder · Generative Search Visibility Platform</div>
-            <p>Building an AI-search visibility platform that measures how companies appear across ChatGPT, Claude, Gemini, Perplexity, and AI Overviews through query generation, citation tracking, source analysis, and visibility scoring.</p>
+            <div class="role">Founder · Engineering lead · Generative Search Visibility Platform</div>
+            <p>Leading a five-person team building an AI-search visibility platform for businesses. We develop LLM evaluation pipelines, query generation, citation tracking, source analysis, and visibility scoring across ChatGPT, Claude, Gemini, Perplexity, and AI Overviews, informed by feedback from early small-business pilots.</p>
             <p><a href="https://usecoren.com/" target="_blank" rel="noreferrer">usecoren.com →</a></p>
           </article>
 
