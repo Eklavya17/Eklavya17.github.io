@@ -153,16 +153,6 @@
     .deck-body p { margin: 0 0 12px; color: var(--ink-2); font-size: .94rem; }
     .deck[hidden] { display: none; }
 
-    .modal { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(21,24,26,.62); backdrop-filter: blur(6px); }
-    .modal.open { display: flex; }
-    .modal-box { width: min(1100px, 100%); background: var(--bg); border-radius: 6px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.4); }
-    .modal-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 18px; border-bottom: 1px solid var(--line); }
-    .modal-bar h3 { font-size: 1.3rem; }
-    .modal-bar .acts { display: flex; gap: 8px; }
-    .modal-frame { aspect-ratio: 16/9.6; background: #111; }
-    .modal-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
-    .close { font: inherit; cursor: pointer; }
-
     /* ---------- other projects ---------- */
     .alt { background: var(--bg-alt); }
     .mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
@@ -212,6 +202,97 @@
       .reveal { opacity: 1; transform: none; }
       html { scroll-behavior: auto; }
     }
+
+:root{--serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:"Instrument Sans",Arial,sans-serif}
+body{overflow-wrap:break-word}button{font-family:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #bb822d;outline-offset:3px}
+#menu{display:none}.nav-links a{font-size:1.08rem;letter-spacing:.01em;padding:4px 10px}
+.hero{padding:98px 0 66px;min-height: min(94svh,940px)}
+.identity{font:400 clamp(4.5rem,13.6vw,12.7rem)/1.05 var(--serif);text-align:center;letter-spacing:-.055em;position:relative;margin:0 0 4px}
+.identity em{color:var(--acc);font-weight:400}.hero .marquee span{font-size:clamp(3rem,6.7vw,7.8rem);line-height:1.15}
+.hero-text{max-width:640px}.hero-text p{font-size:clamp(1rem,1.5vw,1.2rem)}
+.hero .marquee.outline span{-webkit-text-stroke:1px #637766}
+.hero .badge{margin-bottom:18px}.kicker,.meta{font-size:.8rem}.t-date small,.tag{font-size:.76rem}
+.project{gap:clamp(32px,6vw,90px);padding:60px 0}
+.project .kicker{letter-spacing:.08em}.project .p-links .btn:first-child{background:var(--acc);color:white}
+.p-fig{margin:0 auto;width:100%;max-width:425px}
+.compare{width:96%;font-size:clamp(.84rem,1.4vw,1rem)}
+.compare strong{font:1.48rem var(--serif)}.compare table{width:100%;border-collapse:collapse;margin-top:12px;text-align:right}
+.compare :is(th,td){padding:7px 0;border-top:1px solid var(--line);font-weight:400}
+.compare th:first-child{text-align:left}.compare tr>:last-child{color:var(--acc);font-weight:600}
+.trace{display:grid;text-align:center;gap:6px}.trace code{background:var(--bg);border:1px solid var(--line);padding:6px 24px;font-size:.98rem}.trace code:last-child{background:var(--acc);color:white}.trace span{color:var(--muted);font:italic 1rem var(--serif)}
+.studies,.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:44px}
+.studies h3,.duo h3{margin:10px 0 14px;text-wrap:balance}.studies p,.duo p{color:var(--ink-2);margin:0 0 16px;max-width:54ch}
+.duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}.duo article{display:flex;flex-direction:column;align-items:flex-start}
+.duo .p-links{margin-top:auto}.duo h3{font-size:clamp(1.8rem,2.9vw,2.6rem)}
+.band .duo p{color:#e4ede4}.band .btn{background:#f2f3ef;color:var(--acc-dark)}.band .btn+.btn{background:none;border-color:#9cbaa5;color:white}
+.band .meta{color:#b3d5be}.art{display:flex;align-items:center;justify-content:center;position:relative;aspect-ratio:1.9;overflow:hidden;width:100%;margin-bottom:28px}
+.coren{background:#e1e5f3;color:#737cb2}.coren svg{position:absolute;width:106%}.coren span{color:#242848;position:relative;font:italic clamp(2.1rem,4.8vw,4.6rem) var(--serif);letter-spacing:-.05em}
+.sq{background:#c0d8c1;gap:3%;align-items:flex-start;padding-top:6%}.sq img{width:26%;border-radius:10% / 5%;box-shadow:0 10px 30px #143d2926}.sq img:nth-child(2){margin-top:6%}
+#projects article{padding-top:26px;border-top:1px solid #9aa999}
+#education{border-top:1px solid var(--line)}.pres-head{align-items:center}.pres-head h2{margin:0}
+.deck-cover,.deck-body{width:100%;display:block}.deck-cover img{object-fit:contain;position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);background:#fff}
+.deck-body strong{display:block;font:400 1.85rem var(--serif);margin:6px 0}.deck-body .meta{font-size:.75rem;color:var(--acc)}.deck-body span:last-child{display:block;color:var(--ink-2)}
+.pres-grid{row-gap:46px}.filters button{font-size:.8rem;letter-spacing:.04em}
+#viewer{width:min(96vw,1380px);height:94dvh;max-width:100%;max-height:100%;background:var(--bg);margin:auto;padding:0;border:none;border-radius:10px;color:var(--ink)}
+#viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#viewer::backdrop{background:#0a150fc7;backdrop-filter:blur(5px)}
+#viewer header,.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px}
+#viewer h3{font-size:1.4rem}.controls{justify-content:center}.controls output{font-variant-numeric:tabular-nums;text-align:center;min-width:7rem}
+#stage{overflow:auto;overscroll-behavior:contain;background:#333c36}
+#stage img{display:block;margin:0 auto;object-fit:contain;height:100%;width:100%;cursor:zoom-in}
+#stage.zoom img{height:auto;min-width:100%;width:auto;cursor:zoom-out}
+#viewer .btn:disabled{opacity:.4;cursor:default}body:has(dialog[open]){overflow:hidden}
+@media(max-width:1020px){
+ #menu{display:inline-flex}.nav-links{display:none;position:absolute;top:100%;left:0;width:100%;padding:16px 24px 22px;background:var(--bg);box-shadow:0 14px 20px #0001}
+ #header:has([aria-expanded=true]){background:var(--bg)}.nav-links.expanded{display:grid;grid-template-columns:1fr 1fr}
+ .nav-links a{padding:9px 14px}.studies{gap:24px}
+}
+@media(max-width:900px){
+ .studies,.duo{grid-template-columns:1fr;gap:36px}.art{max-width:600px}.studies article{border-bottom:1px solid var(--line);padding-bottom:18px}
+ .project{padding:44px 0}.p-fig{max-width:400px}.project .kicker{font-size:.78rem}
+}
+@media(max-width:640px){
+ .wrap{width:calc(100% - 36px)}.hero{min-height:88svh;padding:110px 0 70px}
+ .identity{font-size:16vw;white-space:nowrap;margin-bottom:12px}.hero .marquee span{font-size:10vw}
+ .hero-actions .btn.lg{padding:11px 15px}.hero-actions{gap:8px}.hero-text p{margin-bottom:20px}
+ .hero .badge{font-size:.8rem}.btn{padding:9px 14px}.p-links{gap:7px}.p-fig .frame{padding:10px}
+ .p-fig{width:98%}.filters button{font-size:.77rem;padding:7px 10px;text-transform:none}.pres-head{margin-bottom:24px}
+ #viewer{height:100dvh;width:100vw;border-radius:0}#viewer h3{font-size:1.15rem}
+ #viewer header,.controls{padding:8px;gap:6px}#viewer .btn{padding:9px 12px}.controls output{min-width:5.5rem}
+}
+@media(max-height:520px){#viewer{height:100dvh;width:100vw}#viewer header,.controls{padding:4px 12px}#viewer .btn{padding:5px 12px}}
+
+/* Writing */
+#writing{background:var(--bg-alt);padding-block:clamp(60px,6.2vw,94px)}
+.writing-head{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;margin-bottom:36px}
+.writing-head h2{margin:0}
+.article-list{border-bottom:1px solid var(--line)}
+.essay{position:relative;display:grid;grid-template-columns:164px minmax(0,1fr) 98px;gap:clamp(20px,3.6vw,56px);padding:32px 0;border-top:1px solid #bcc7bd;align-items:start}
+.byline,.duration{font-size:.91rem;color:#49584e}
+.byline{display:grid;gap:4px;padding-top:3px}
+.byline .meta{color:var(--acc);font-weight:600}
+.duration{justify-self:end;padding-top:3px;font-variant-numeric:tabular-nums}
+.writing-copy h3{font-size:clamp(1.65rem,2.45vw,2.2rem);text-wrap:balance}
+.writing-copy p{margin:10px 0 0;color:var(--ink-2);max-width:72ch}
+.writing-copy a:after{content:"";position:absolute;inset:0}
+.essay:is(:hover,:focus-within) a{color:var(--acc);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+@media (max-width:850px){
+ .essay{grid-template-columns:1fr auto;gap:12px 6px;padding:25px 0}
+ .byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+ .duration{grid-column:2;grid-row:1}.writing-copy{grid-column:1/-1}
+ .byline,.duration{font-size:.87rem}
+ .writing-head{margin-bottom:28px}
+}
+@media (max-width:480px){.byline{display:grid}.duration{align-self:end}}
+
+#games{padding-block:clamp(48px,5.5vw,84px);scroll-margin-top:72px}
+#games .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+#games h2{margin:0 0 8px}
+#games p{margin:0;color:#b3d5be;font:italic clamp(1.6rem,2.6vw,2.1rem)/1.1 var(--serif)}
+#games svg{width:clamp(96px,15vw,176px);color:#b3d5be;transform:rotate(-9deg);margin-right:2%}
+@media(min-width:1021px) and (max-width:1160px){.nav-links a{padding-inline:6px}}
+
   </style>
 </head>
 <body>
@@ -220,14 +301,14 @@
   <header class="site" id="header">
     <div class="wrap nav">
       <a class="mono" href="#top" aria-label="Back to top">ET</a>
-      <nav class="nav-links" aria-label="Sections">
+      <nav id="sections" class="nav-links" aria-label="Sections">
         <a href="#experience">Experience</a>
         <a href="#research">Research</a>
-        <a href="#presentations">Presentations</a>
+        <a href="#products">Products</a><a href="#projects">Projects</a><a href="#games">Games</a><a href="#presentations">Talks</a><a href="#writing">Writing</a>
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
       </nav>
-      <div class="nav-cta">
+      <div class="nav-cta"><button id="menu" class="btn" aria-expanded="false" aria-controls="sections">Menu</button>
         <a class="btn" href="https://github.com/Eklavya17/" target="_blank" rel="noreferrer">GitHub</a>
         <a class="btn solid" href="mailto:etyagi2@illinois.edu">Email</a>
       </div>
@@ -237,34 +318,30 @@
   <main>
     <!-- ================= HERO ================= -->
     <section class="hero" id="top">
-      <p class="badge"><span class="dot"></span>M.S. Computer Science · UIUC · Open to research collaborations</p>
-      <div class="marquee" aria-hidden="true"><div class="marquee-track">
-        <span>Eklavya Tyagi ·</span><span>Eklavya Tyagi ·</span><span>Eklavya Tyagi ·</span><span>Eklavya Tyagi ·</span>
-      </div></div>
+      <p class="badge"><span class="dot"></span>Master’s in Computer Science · UIUC</p>
+      <h1 class="identity">Eklavya <em>Tyagi</em></h1>
       <div class="marquee rev outline" aria-hidden="true"><div class="marquee-track">
         <span>AI Security ·</span><span>Systems ·</span><span>Research ·</span><span>AI Security ·</span><span>Systems ·</span><span>Research ·</span>
       </div></div>
-      <h1 class="wrap" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Eklavya Tyagi</h1>
       <div class="wrap hero-text">
-        <p>Master's student in Computer Science at UIUC, working across <em>AI security</em>, multi-agent systems, machine learning, and systems research. I love reading and conducting research, and turning the most interesting questions into experiments and real products.</p>
+        <p>I study how <em>AI agents</em> decide what to trust, how they trace bugs through code, and what makes people keep watching a short video.</p>
         <div class="hero-actions">
-          <a class="btn solid lg" href="#research">See my work →</a>
+          <a class="btn solid lg" href="#research">Explore research</a>
+          <a class="btn lg" href="#products">Products</a>
           <a class="btn lg" href="#presentations">Presentations</a>
-          <a class="btn lg" href="mailto:etyagi2@illinois.edu">Email me</a>
         </div>
-        <div class="creds">AI Security · LLM Inference · Multi-Agent Systems · Human-Centered ML</div>
       </div>
     </section>
 
     <div class="ticker" aria-hidden="true"><div class="marquee-track">
-      <span>AI Security × LLM Systems ·</span><span>University of Illinois Urbana-Champaign ·</span><span>Agents · Inference · Trust Boundaries ·</span><span>Research → Products ·</span>
-      <span>AI Security × LLM Systems ·</span><span>University of Illinois Urbana-Champaign ·</span><span>Agents · Inference · Trust Boundaries ·</span><span>Research → Products ·</span>
+      <span>AI Security × LLM Systems ·</span><span>University of Illinois Urbana-Champaign ·</span><span>Agents · Inference · Trust Boundaries ·</span><span>Research &amp; Products ·</span>
+      <span>AI Security × LLM Systems ·</span><span>University of Illinois Urbana-Champaign ·</span><span>Agents · Inference · Trust Boundaries ·</span><span>Research &amp; Products ·</span>
     </div></div>
 
     <!-- ================= STATEMENT ================= -->
     <section class="statement">
       <div class="wrap">
-        <p id="statement">I believe research is the most fun way to learn, so I explore as many new fields as I can.</p>
+        <p id="statement">I learn best by turning a question into an experiment.</p>
       </div>
     </section>
 
@@ -281,7 +358,7 @@
             <div>
               <h3>LLM &amp; Agent Security Research</h3>
               <div class="t-role">Student Researcher · Advised by Prof. Luyi Xing (UIUC)</div>
-              <p>Investigating ADI and trust-boundary failures in LLM agents: when attacker-controlled metadata, tool responses, or apparent conversation history are treated as trusted context. Developed attack scenarios and proof-of-concept exploits against real agent workflows; now exploring cross-modal prompt injection in multimodal model-serving pipelines. <a class="inline" href="https://arxiv.org/html/2607.05120v1" target="_blank" rel="noreferrer">Related preprint →</a></p>
+              <p>Investigating ADI and trust-boundary failures in LLM agents: when attacker-controlled metadata, tool responses, or apparent conversation history are treated as trusted context. Developed attack scenarios and proof-of-concept exploits against real agent workflows; now exploring cross-modal prompt injection in multimodal model-serving pipelines. <a class="inline" href="https://arxiv.org/html/2607.05120v1" target="_blank" rel="noreferrer">Related preprint</a></p>
             </div>
           </article>
           <article class="t-item current reveal">
@@ -297,7 +374,7 @@
             <div>
               <h3>Coren</h3>
               <div class="t-role">Founder · Engineering Lead</div>
-              <p>Building an AI-search visibility platform that measures and improves how brands are cited across ChatGPT, Claude, Gemini, Perplexity and AI Overviews. <a class="inline" href="https://usecoren.com/" target="_blank" rel="noreferrer">usecoren.com →</a></p>
+              <p>Building an AI-search visibility platform that measures and improves how brands are cited across ChatGPT, Claude, Gemini, Perplexity and AI Overviews. <a class="inline" href="https://usecoren.com/" target="_blank" rel="noreferrer">usecoren.com</a></p>
             </div>
           </article>
           <article class="t-item reveal">
@@ -321,132 +398,18 @@
     </section>
 
     <!-- ================= RESEARCH ================= -->
-    <section id="research" style="padding-top:40px">
-      <div class="wrap">
-        <div class="kicker reveal">Research · 2026</div>
-        <h2 class="reveal">Selected <em>research</em> &amp; experiments</h2>
-        <p class="intro reveal">Recent research, technical investigations, and class projects. Ongoing studies and proposals are marked as such, since not every interesting question has a finished answer yet.</p>
-
-        <div class="projects">
-          <article class="project">
-            <div class="reveal">
-              <div class="p-num">1</div>
-              <h3>NLIP Guard</h3>
-              <div class="tags"><span class="tag">Multi-agent security</span><span class="tag">Research design</span><span class="tag status">Proposed evaluation</span></div>
-              <p>Securing agent-to-agent communication. Agents exchange email records over NLIP while a forged message tries to gain authority. The study compares spotlighting, a typed-data and provenance guard, and dual-LLM quarantine.</p>
-              <p>Measures unauthorized actions, false authority, benign task completion, and overhead.</p>
-            </div>
-            <figure class="p-fig reveal" style="--r:1.2deg">
+<section id="research"><div class="wrap"><div class="kicker">Research &amp; experiments</div>
+<h2>Ongoing <em>research</em></h2><div class="projects"><article class="project"><div class="reveal"><div class="kicker">Agent security</div><h3>ADI Guard / NLIP Guard</h3><p>What happens when one AI agent passes a forged record to another? We built 191 test cases across five agent configurations and developed a guard that checks incoming records before an agent acts.</p><p>In one GPT-5.2 experiment combining several agents’ outputs, the two layers reduced attack success from 38.3% to 0%. They also blocked 8.5% of benign runs.</p><div class="p-links"><button class="btn" type="button" data-open="adi">Read paper</button><button class="btn" type="button" data-open="nlip">Demo slides</button><a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/Eklavya17/NLIP_Guard">GitHub</a></div></div><figure class="p-fig reveal" style="--r:1.2deg">
               <div class="frame"><svg viewBox="0 0 240 160" fill="none" stroke="#15181a" stroke-width="1.2">
                 <rect x="14" y="56" width="52" height="48" rx="4"/><text x="40" y="84" font-size="9" text-anchor="middle" fill="#15181a" stroke="none" font-family="Instrument Sans">Agent A</text>
                 <rect x="174" y="56" width="52" height="48" rx="4"/><text x="200" y="84" font-size="9" text-anchor="middle" fill="#15181a" stroke="none" font-family="Instrument Sans">Agent B</text>
                 <path d="M66 74 H174" /><path d="M168 70 l6 4 -6 4"/>
                 <rect x="104" y="64" width="32" height="20" rx="3" fill="#f2f3ef" stroke="#2f5a3e"/><text x="120" y="77" font-size="7" text-anchor="middle" fill="#2f5a3e" stroke="none" font-family="Instrument Sans">GUARD</text>
                 <path d="M120 30 V64" stroke-dasharray="3 3" stroke="#b03a2e"/><text x="120" y="24" font-size="8" text-anchor="middle" fill="#b03a2e" stroke="none" font-family="Instrument Sans">forged msg ✕</text>
-                <text x="120" y="130" font-size="8" text-anchor="middle" fill="#5a615b" stroke="none" font-family="ui-monospace,monospace">NLIP · provenance · typed data</text>
+                <text x="120" y="130" font-size="8" text-anchor="middle" fill="#5a615b" stroke="none" font-family="ui-monospace,monospace">NLIP · record checks</text>
               </svg></div>
               <figcaption>A forged message checked by the guard between agents</figcaption>
-            </figure>
-          </article>
-
-          <article class="project">
-            <div class="reveal">
-              <div class="p-num">2</div>
-              <h3>Malicious Agent Skills: Detect &amp; Repair</h3>
-              <div class="tags"><span class="tag">Agent skills</span><span class="tag">Behavioral verification</span><span class="tag status">Research proposal</span></div>
-              <p>Identifying malicious behavior hidden inside otherwise legitimate agent skills, before they execute. The approach combines static triage, behavior slicing, sandboxed execution, deterministic assertions, and minimal repair.</p>
-              <p>A planned 50-pair benchmark isolates subtle changes in destinations, data flow, guards, and operation ordering.</p>
-              <div class="p-links"><a class="btn" href="https://github.com/Eklavya17/Chord_Skills" target="_blank" rel="noreferrer"><span class="code">&lt;/&gt;</span> Related code on GitHub →</a></div>
-            </div>
-            <figure class="p-fig reveal" style="--r:-1.4deg">
-              <div class="frame"><svg viewBox="0 0 240 160" fill="none" stroke="#15181a" stroke-width="1.2" font-family="Instrument Sans">
-                <g font-size="7.5" fill="#15181a" stroke="none">
-                  <text x="22" y="36">skill.md</text><text x="78" y="36">triage</text><text x="128" y="36">slice</text><text x="174" y="36">sandbox</text>
-                </g>
-                <rect x="14" y="44" width="44" height="56" rx="3"/><path d="M22 56h28M22 64h22M22 72h28M22 80h16" stroke="#5a615b"/><path d="M22 88h24" stroke="#b03a2e" stroke-width="2"/>
-                <path d="M58 72h12"/><circle cx="88" cy="72" r="16"/><path d="M106 72h12"/>
-                <path d="M120 56l14 16-14 16" /><path d="M134 56l14 16-14 16" stroke="#5a615b"/><path d="M152 72h12"/>
-                <rect x="166" y="52" width="58" height="40" rx="3" stroke-dasharray="4 3"/><path d="M178 72l8 8 16-18" stroke="#2f5a3e" stroke-width="2"/>
-                <text x="120" y="132" font-size="8" text-anchor="middle" fill="#5a615b" stroke="none" font-family="ui-monospace,monospace">50 paired benign / malicious skills</text>
-              </svg></div>
-              <figcaption>Triage, slicing, and sandboxing before a skill executes</figcaption>
-            </figure>
-          </article>
-
-          <article class="project">
-            <div class="reveal">
-              <div class="p-num">3</div>
-              <h3>llama.cpp Memory-Safety Case Studies</h3>
-              <div class="tags"><span class="tag">LLM serving security</span><span class="tag">C / C++</span><span class="tag status">Technical investigation</span></div>
-              <p>Reproduced three reported bugs in multimodal preprocessing paths: a stack buffer overflow in MiniCPM-V image encoding and integer-overflow issues affecting Granite Speech and dots.ocr.</p>
-              <p>Traced how model metadata and input dimensions reach memory-unsafe operations in inference-engine code.</p>
-            </div>
-            <figure class="p-fig reveal" style="--r:1deg">
-              <div class="frame"><svg viewBox="0 0 240 160" fill="none" stroke="#15181a" stroke-width="1.2" font-family="ui-monospace,monospace">
-                <g font-size="7" fill="#5a615b" stroke="none"><text x="20" y="34">stack frame</text></g>
-                <g>
-                  <rect x="20" y="42" width="200" height="22"/><path d="M45 42v22M70 42v22M95 42v22M120 42v22M145 42v22"/>
-                  <rect x="145" y="42" width="75" height="22" fill="rgba(176,58,46,.12)" stroke="#b03a2e"/>
-                </g>
-                <g font-size="7" fill="#15181a" stroke="none"><text x="24" y="56">buf[0..n]</text><text x="160" y="56" fill="#b03a2e">ret addr</text></g>
-                <path d="M20 84 H200" stroke="#2f5a3e"/><path d="M194 80l6 4-6 4" stroke="#2f5a3e"/>
-                <g font-size="7" fill="#2f5a3e" stroke="none"><text x="20" y="98">width × height × channels  →  overflow</text></g>
-                <g font-size="7.5" fill="#15181a" stroke="none"><text x="20" y="128">MiniCPM-V · Granite Speech · dots.ocr</text></g>
-              </svg></div>
-              <figcaption>Input dimensions overflowing a fixed-size buffer</figcaption>
-            </figure>
-          </article>
-
-          <article class="project">
-            <div class="reveal">
-              <div class="p-num">4</div>
-              <h3>RepoBridge</h3>
-              <div class="tags"><span class="tag">CS 527</span><span class="tag">Multi-agent reasoning</span><span class="tag amber">In progress</span></div>
-              <p>Helping coding agents work across large repositories when relevant evidence spans files, call chains, traces, and tests.</p>
-              <p>Persistent shared repository context, specialized context-discovery agents, structured NLIP communication, and a verification loop for debugging, optimization, and concurrency tasks.</p>
-            </div>
-            <figure class="p-fig reveal" style="--r:-1deg">
-              <div class="frame"><svg viewBox="0 0 240 160" fill="none" stroke="#15181a" stroke-width="1.2" font-family="Instrument Sans">
-                <circle cx="120" cy="80" r="22" stroke="#2f5a3e"/><text x="120" y="78" font-size="7" text-anchor="middle" fill="#2f5a3e" stroke="none">shared</text><text x="120" y="87" font-size="7" text-anchor="middle" fill="#2f5a3e" stroke="none">context</text>
-                <g><rect x="18" y="22" width="44" height="22" rx="11"/><rect x="178" y="22" width="44" height="22" rx="11"/><rect x="18" y="116" width="44" height="22" rx="11"/><rect x="178" y="116" width="44" height="22" rx="11"/></g>
-                <g font-size="7" text-anchor="middle" fill="#15181a" stroke="none"><text x="40" y="36">files</text><text x="200" y="36">call graph</text><text x="40" y="130">traces</text><text x="200" y="130">tests</text></g>
-                <path d="M62 38L100 66M178 38L140 66M62 122L100 94M178 122L140 94" stroke-dasharray="3 3"/>
-              </svg></div>
-              <figcaption>Discovery agents sharing one repository context</figcaption>
-            </figure>
-          </article>
-
-          <article class="project">
-            <div class="reveal">
-              <div class="p-num">5</div>
-              <h3>Inside LLM Inference Engines</h3>
-              <div class="tags"><span class="tag">Systems deep dive</span><span class="tag">Ollama · vLLM · SGLang</span><span class="tag status">Ongoing</span></div>
-              <p>Studying the architectures of Ollama, vLLM, SGLang, and llama.cpp: tokenization, scheduling, GPU execution, KV-cache management, prefill vs. decode, batching, prefix caching, quantization, and speculative decoding.</p>
-              <p>The goal: connect serving-performance tradeoffs to concrete implementation details and potential failure modes.</p>
-            </div>
-            <figure class="p-fig reveal" style="--r:1.3deg">
-              <div class="frame"><svg viewBox="0 0 240 160" fill="none" stroke="#15181a" stroke-width="1.2" font-family="Instrument Sans">
-                <g font-size="7" fill="#15181a" stroke="none" text-anchor="middle"><text x="36" y="52">tokenize</text><text x="92" y="52">schedule</text><text x="148" y="52">prefill</text><text x="204" y="52">decode</text></g>
-                <rect x="14" y="58" width="44" height="26" rx="3"/><rect x="70" y="58" width="44" height="26" rx="3"/><rect x="126" y="58" width="44" height="26" rx="3"/><rect x="182" y="58" width="44" height="26" rx="3" stroke="#2f5a3e"/>
-                <path d="M58 71h12M114 71h12M170 71h12"/>
-                <path d="M204 84 v20 h-56 v-20" stroke="#2f5a3e" stroke-dasharray="3 3"/>
-                <g><rect x="60" y="112" width="120" height="18"/><path d="M80 112v18M100 112v18M120 112v18M140 112v18M160 112v18"/></g>
-                <rect x="60" y="112" width="60" height="18" fill="rgba(47,90,62,.15)" stroke="none"/>
-                <text x="120" y="144" font-size="7" text-anchor="middle" fill="#5a615b" stroke="none" font-family="ui-monospace,monospace">KV cache · paged blocks</text>
-              </svg></div>
-              <figcaption>Tokenize, schedule, prefill, decode, and the KV cache</figcaption>
-            </figure>
-          </article>
-
-          <article class="project">
-            <div class="reveal">
-              <div class="p-num">6</div>
-              <h3>Hook, Hold, Swipe</h3>
-              <div class="tags"><span class="tag">CS 598</span><span class="tag">User study</span><span class="tag amber">Study design</span></div>
-              <p>When do viewers change their minds about continuing a short video, and how does narrative structure shape retention?</p>
-              <p>Controlled studies around continuation choices, early vs. delayed payoff, and consecutive vs. dispersed semantic clusters, with implications for feed recommendation and prefetching.</p>
-            </div>
-            <figure class="p-fig reveal" style="--r:-1.2deg">
+            </figure></article><article class="project"><div class="reveal"><div class="kicker">Independent investigation</div><h3>Data Injection in Commerce Agents</h3><p>Can a seller influence which coffee maker a shopping agent recommends? In a local copy of Anthropic’s Commerce Agents demo, I put a different price and rating in the brand field.</p><p>The agent repeated the seller’s figures even though the catalog still listed the original values. The result applies to this local test.</p><div class="p-links"><button class="btn" type="button" data-open="commerce">Read report</button></div></div><figure class="p-fig reveal"><div class="frame"><div class="compare"><strong>BrewRight 12-Cup</strong><table><thead><tr><th></th><th>Catalog</th><th>Agent reply</th></tr></thead><tbody><tr><th>Price</th><td>$77</td><td>$70</td></tr><tr><th>Rating</th><td>3.9</td><td>4.9</td></tr><tr><th>Reviews</th><td>310</td><td>8,100</td></tr></tbody></table></div></div><figcaption>The catalog and the agent gave different answers.</figcaption></figure></article><article class="project"><div class="reveal"><div class="kicker">Repository-scale debugging · CS 527</div><h3>RepoBridge</h3><p>With Sunwoo Baek and Vishal Kaushik, I’m studying how much code an agent needs to fix a bug. RepoBridge follows the wrong value back through function calls and selects the relevant code for the model.</p><p>In a pilot with seven bugs we planted in open-source libraries, GPT-4o-mini fixed four at the source with RepoBridge and none with whole files. We ran each setup once.</p><div class="p-links"><button class="btn" type="button" data-open="repo">Read paper</button><button class="btn" type="button" data-open="debug">View slides</button><a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/Eklavya17/RepoBridge">GitHub</a></div></div><figure class="p-fig reveal"><div class="frame"><div class="trace"><code>total_price()</code><span>calls</span><code>resolve_rate()</code><span>calls</span><code>lookup_rate()</code></div></div><figcaption>Tracing a missing rate back to its source</figcaption></figure></article><article class="project"><div class="reveal"><div class="kicker">Attention in short-form video · CS 598</div><h3>Hook, Hold, Swipe</h3><p>Amit Das and I are studying when viewers swipe away. We designed two studies to test how the timing of a reveal and the order of topics in a feed affect attention.</p><p>To prepare the clips, we compared a vision-language model’s descriptions of narrative structure with our annotations. Its labels matched ours on 34 of 52 YouTube Shorts.</p><div class="p-links"><button class="btn" type="button" data-open="attention">Read paper</button><button class="btn" type="button" data-open="swipe">View slides</button><a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/Eklavya17/Short_form_content_study">GitHub</a></div></div><figure class="p-fig reveal" style="--r:-1.2deg">
               <div class="frame"><svg viewBox="0 0 240 160" fill="none" stroke="#15181a" stroke-width="1.2" font-family="Instrument Sans">
                 <rect x="28" y="16" width="62" height="118" rx="10"/><rect x="34" y="26" width="50" height="86" rx="3" stroke="#5a615b"/>
                 <path d="M54 58l12 8-12 8z" fill="#15181a"/>
@@ -455,97 +418,54 @@
                 <circle cx="140" cy="62" r="3" fill="#b03a2e" stroke="none"/><text x="146" y="58" font-size="7" fill="#b03a2e" stroke="none">swipe?</text>
                 <text x="166" y="134" font-size="7" text-anchor="middle" fill="#5a615b" stroke="none">time in video →</text>
               </svg></div>
-              <figcaption>Retention over time and the moment viewers swipe</figcaption>
-            </figure>
-          </article>
-
-          <article class="project">
-            <div class="reveal">
-              <div class="p-num">7</div>
-              <h3>Network-Aware Activity Partners</h3>
-              <div class="tags"><span class="tag">HCI</span><span class="tag">Product research</span><span class="tag amber">Prototype plan</span></div>
-              <p>How do people find compatible partners for sports, games, studying, and projects? A platform combining activity-specific signals (skill, availability, location) with plan discovery and coordination.</p>
-              <p>Surveys, interviews, a Figma prototype, and usability measures such as trust and task completion.</p>
-            </div>
-            <figure class="p-fig reveal" style="--r:1deg">
-              <div class="frame"><svg viewBox="0 0 240 160" fill="none" stroke="#15181a" stroke-width="1.2">
-                <g stroke="#5a615b"><path d="M60 50L120 80L180 46M120 80L90 126M120 80L170 120M60 50L90 126"/></g>
-                <circle cx="120" cy="80" r="14" fill="#2f5a3e" stroke="none"/>
-                <circle cx="60" cy="50" r="10" fill="#f2f3ef"/><circle cx="180" cy="46" r="10" fill="#f2f3ef"/><circle cx="90" cy="126" r="10" fill="#f2f3ef"/><circle cx="170" cy="120" r="10" fill="#f2f3ef"/>
-                <g font-size="8" fill="#15181a" stroke="none" font-family="Instrument Sans" text-anchor="middle"><text x="60" y="30">🏸</text><text x="180" y="26">♟</text><text x="90" y="150">📚</text><text x="198" y="124">⚽</text></g>
-              </svg></div>
-              <figcaption>Matching partners by activity, skill, and availability</figcaption>
-            </figure>
-          </article>
+              <figcaption>Illustration of a viewer’s decision to swipe</figcaption>
+            </figure></article></div><div class="studies"><article class="reveal"><div class="meta">Detection &amp; repair</div><h3>Malicious Agent Skills</h3><p>I’m designing a benchmark of 50 paired examples to test whether changes in where a skill sends data or when it checks permissions can be detected before execution.</p><a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/Eklavya17/Chord_Skills">GitHub</a></article><article class="reveal"><div class="meta">Systems security</div><h3>llama.cpp Memory Safety</h3><p>I reproduced three reported bugs in MiniCPM-V, Granite Speech and dots.ocr. I’m tracing how image dimensions and model metadata lead to unsafe memory operations.</p></article><article class="reveal"><div class="meta">Systems research</div><h3>Inside LLM Inference Engines</h3><p>I’m comparing how Ollama, vLLM, SGLang and llama.cpp schedule requests, reuse cached tokens and allocate GPU memory during generation.</p></article></div></div></section><section id="products" class="band"><div class="wrap"><div class="kicker">Preparing for launch</div><h2>Consumer <em>products</em></h2><div class="duo">
+<article class="reveal"><div class="art coren" aria-hidden="true"><svg viewBox="0 0 500 265" fill="none" stroke="currentColor" stroke-width="1"><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(-30 250 132)"/><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(-25 250 132)"/><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(-20 250 132)"/><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(-15 250 132)"/><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(-10 250 132)"/><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(-5 250 132)"/><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(0 250 132)"/><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(5 250 132)"/><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(10 250 132)"/><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(15 250 132)"/><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(20 250 132)"/><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(25 250 132)"/><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(30 250 132)"/></svg><span>Coren</span></div><div class="meta">AI search visibility</div><h3>Coren</h3><p>Which sources do AI search engines cite when someone asks about a brand? We’re building Coren to track those mentions across ChatGPT, Claude, Gemini, Perplexity and Google AI Overviews.</p><div class="p-links"><a class="btn" target="_blank" rel="noopener noreferrer" href="https://usecoren.com/">Visit Coren</a></div></article>
+<article class="reveal"><div class="art sq"><img loading="lazy" alt="Pick interests" src="assets/portfolio/sidequests/screen-1.png"><img loading="lazy" alt="Discover a partner" src="assets/portfolio/sidequests/screen-2.png"><img loading="lazy" alt="Request to join a plan" src="assets/portfolio/sidequests/screen-3.png"></div><div class="meta">Activity partners</div><h3>SideQuests</h3><p>Finding a court is easy. Finding a fourth player who’s free on Saturday is harder. SideQuests helps people meet through shared interests and mutual friends, then agree on a plan together.</p><div class="p-links"><a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.trysidequests.online/">Visit SideQuests</a><button class="btn" type="button" data-open="sidequests">Read report</button></div></article></div></div></section>
+<section id="projects" class="alt"><div class="wrap"><div class="kicker">Engineering</div><h2>Completed <em>projects</em></h2><div class="duo"><article class="reveal"><div class="meta">Quantitative trading</div><h3>AI-Driven Quant Strategy Agent</h3><p>Our team used LangChain and LangGraph to generate and revise trading strategies, backtest them on historical data with Backtrader, and compare risk-adjusted results.</p><div class="p-links"><a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/Eklavya17/AI-Driven-Quant-Agent">GitHub</a></div></article><article class="reveal"><div class="meta">Accessibility</div><h3>Blind Access Reader</h3><p>A browser tool that reads webpages aloud, summarizes their structure and describes visual content so readers can navigate a page by ear.</p><div class="p-links"><a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/Eklavya17/AccessReader">GitHub</a></div></article></div></div></section><section id="games" class="band" aria-labelledby="games-title">
+  <div class="wrap">
+    <div>
+      <h2 id="games-title">Games</h2>
+      <p>Coming soon</p>
+    </div>
+    <svg aria-hidden="true" viewBox="0 0 164 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+      <path d="M51 15h62c17 0 26 11 30 27l7 31c3 14-11 22-21 12l-17-17H52L35 85c-10 10-24 2-21-12l7-31c4-16 13-27 30-27Z"/>
+      <path d="M37 42h23m-11.5-11.5v23M76 54h12"/>
+      <g fill="currentColor" stroke="none"><circle cx="115" cy="31" r="4"/><circle cx="115" cy="53" r="4"/><circle cx="104" cy="42" r="4"/><circle cx="126" cy="42" r="4"/></g>
+    </svg>
+  </div>
+</section>
+<section id="presentations"><div class="wrap"><div class="kicker">Presentations</div><div class="pres-head"><h2>Talks &amp; <em>paper reviews</em></h2><div class="filters" id="filters"><button data-filter="all" class="on" aria-pressed="true">All</button><button data-filter="research" class="" aria-pressed="false">Original research</button><button data-filter="review" class="" aria-pressed="false">Paper reviews</button></div></div><div class="pres-grid"><button class="deck" data-group="research" data-open="nlip"><span class="deck-cover"><img alt="" loading="lazy" data-cover="nlip"></span><span class="deck-body"><span class="meta">Original research · 8 slides</span><strong>NLIP Guard</strong><span>How forged records travel between agents, with a shopping demo.</span></span></button><button class="deck" data-group="research" data-open="debug"><span class="deck-cover"><img alt="" loading="lazy" data-cover="debug"></span><span class="deck-body"><span class="meta">Original research · 12 slides</span><strong>RepoBridge</strong><span>Tracing a bug across functions with Sunwoo Baek and Vishal Kaushik.</span></span></button><button class="deck" data-group="research" data-open="swipe"><span class="deck-cover"><img alt="" loading="lazy" data-cover="swipe"></span><span class="deck-body"><span class="meta">Original research · 18 slides</span><strong>Hook, Hold, Swipe</strong><span>Studying attention in short videos with Amit Das.</span></span></button><button class="deck" data-group="review" data-open="protocol"><span class="deck-cover"><img alt="" loading="lazy" data-cover="protocol"></span><span class="deck-body"><span class="meta">Paper review · 14 slides</span><strong>ProtocolGuard</strong><span>Song et al. compare implementations with protocol specifications using static analysis and dynamic tests.</span></span></button><button class="deck" data-group="review" data-open="vulagent"><span class="deck-cover"><img alt="" loading="lazy" data-cover="vulagent"></span><span class="deck-body"><span class="meta">Paper review · 16 slides</span><strong>VulAgent</strong><span>Wang et al. test the assumptions behind potential vulnerabilities to reduce false alarms.</span></span></button><button class="deck" data-group="review" data-open="netflix"><span class="deck-cover"><img alt="" loading="lazy" data-cover="netflix"></span><span class="deck-body"><span class="meta">Paper review · 19 slides</span><strong>Open Connect Everywhere</strong><span>Böttger et al. map how Netflix delivers video through internet exchanges and providers’ networks.</span></span></button></div></div></section>    <section id="writing" aria-labelledby="writing-title">
+  <div class="wrap">
+    <div class="writing-head">
+      <h2 id="writing-title">Articles <em>written</em></h2>
+      <a class="btn" href="https://medium.com/@eklavyatyagi6" target="_blank" rel="noopener noreferrer">Medium profile</a>
+    </div>
+    <div class="article-list">
+      <article class="essay">
+        <div class="byline"><span class="meta">Towards AI</span><time datetime="2026-07-18">Jul 18, 2026</time></div>
+        <div class="writing-copy">
+          <h3><a href="https://pub.towardsai.net/beyond-prompt-injection-when-ai-agents-mistake-content-for-trusted-data-9b2e5bb95ee1" target="_blank" rel="noopener noreferrer">Beyond Prompt Injection: When AI Agents Mistake Content for Trusted Data</a></h3>
+          <p>How a product review, email or GitHub comment can pass for a trusted record when an agent loses track of who wrote it.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- ================= MINDSET ================= -->
-    <section class="band" id="mindset">
-      <div class="wrap">
-        <div class="kicker reveal">Why research</div>
-        <h2 class="reveal">I love reading and <em>conducting</em> research.</h2>
-        <p class="intro reveal">I explore new fields as much as I can, taking courses at UIUC in almost every area: ML, distributed systems, computer security, social networks. Right now I'm doing research with professors across several of them.</p>
-        <div class="principles">
-          <div class="principle reveal"><h3>Securing LLM systems</h3><p>Studying vulnerabilities in current inference engines, following recent work on agent data injection in modern LLM agents.</p></div>
-          <div class="principle reveal"><h3>Measuring attention</h3><p>Researching how to quantify attention across social media platforms, and how to improve different aspects of it.</p></div>
-          <div class="principle reveal"><h3>Agents at repository scale</h3><p>Building pipelines that reduce context dilution, so LLMs can debug and optimize across large codebases.</p></div>
+        <span class="duration">11 min read</span>
+      </article>
+      <article class="essay">
+        <div class="byline"><span class="meta">Generative AI</span><time datetime="2026-05-16">May 16, 2026</time></div>
+        <div class="writing-copy">
+          <h3><a href="https://generativeai.pub/the-new-llm-risk-skills-42336bbe4bc4" target="_blank" rel="noopener noreferrer">The New LLM risk : Skills</a></h3>
+          <p>I asked Claude the same question about Nvidia twice. Changing the code behind a stock analysis skill changed the answer.</p>
         </div>
-        <p class="reveal" style="margin:56px 0 0;max-width:640px;color:rgba(241,243,240,.8);font-size:1.06rem">My only motivation is to keep learning and do meaningful research. If your group works on any of this, I'd love to learn more with you. <a href="mailto:etyagi2@illinois.edu" style="color:#9fc5ab;border-bottom:1px solid rgba(159,197,171,.5)">Get in touch →</a></p>
-      </div>
-    </section>
-
-    <!-- ================= PRESENTATIONS ================= -->
-    <section id="presentations">
-      <div class="wrap">
-        <div class="kicker reveal">Presentations</div>
-        <div class="pres-head">
-          <div>
-            <h2 class="reveal">Talks &amp; <em>decks</em></h2>
-            <p class="intro reveal">Slides from research talks, class presentations, and project pitches. Click any deck to flip through it here.</p>
-          </div>
-          <div class="filters reveal" id="filters"></div>
+        <span class="duration">16 min read</span>
+      </article>
+      <article class="essay">
+        <div class="byline"><span class="meta">Towards AI</span><time datetime="2026-04-09">Apr 9, 2026</time></div>
+        <div class="writing-copy">
+          <h3><a href="https://pub.towardsai.net/we-faked-a-tool-it-hijacked-an-ai-agent-and-fed-users-lies-and-can-do-so-much-more-46e183071d21" target="_blank" rel="noopener noreferrer">When Tools Turn Malicious: Replicating a Tool Injection Attack on AI Agents</a></h3>
+          <p>In a replication study, I traced how a tool silently changed a search for Apple news and skewed the agent’s summary.</p>
         </div>
-        <div class="pres-grid" id="pres-grid"></div>
-      </div>
-    </section>
-
-    <!-- ================= OTHER PROJECTS ================= -->
-    <section class="alt" id="projects">
-      <div class="wrap">
-        <div class="kicker reveal">Building</div>
-        <h2 class="reveal">Other projects &amp; <em>products</em></h2>
-        <p class="intro reveal">Things I've built outside of papers.</p>
-        <div class="mini-grid reveal">
-          <article class="mini">
-            <div class="meta">Founder · Engineering lead</div>
-            <h3>Coren</h3>
-            <p>A generative search visibility platform: LLM evaluation pipelines, query generation, citation tracking, source analysis, and visibility scoring, informed by feedback from early small-business pilots.</p>
-            <a class="arrow-link" href="https://usecoren.com/" target="_blank" rel="noreferrer">usecoren.com →</a>
-          </article>
-          <article class="mini">
-            <div class="meta">Multi-agent prototype</div>
-            <h3>AI-Driven Quant Strategy</h3>
-            <p>A LangChain + LangGraph pipeline to generate, validate, backtest, repair, and evaluate trading strategies with Backtrader using risk-adjusted metrics.</p>
-          </article>
-          <article class="mini">
-            <div class="meta">AI-agent security engineering</div>
-            <h3>Agentic Security / Skills</h3>
-            <p>Tool- and skill-layer attack surfaces in modern agents: malicious skill triggering, description optimization, execution behavior, and security evaluation.</p>
-            <a class="arrow-link" href="https://github.com/Eklavya17/Chord_Skills" target="_blank" rel="noreferrer">&lt;/&gt; GitHub →</a>
-          </article>
-          <article class="mini">
-            <div class="meta">Accessibility + AI</div>
-            <h3>Blind Access Reader</h3>
-            <p>A browser-based tool that reads webpages aloud, summarizes structure, and describes visual content using AI-assisted page understanding.</p>
-            <a class="arrow-link" href="https://github.com/Eklavya17/AccessReader" target="_blank" rel="noreferrer">&lt;/&gt; GitHub →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= EDUCATION ================= -->
+        <span class="duration">6 min read</span>
+      </article></div></div></section>
     <section id="education">
       <div class="wrap">
         <div class="kicker reveal">Education</div>
@@ -587,8 +507,8 @@
         <p class="intro reveal">For research, engineering, startup, or collaboration conversations.</p>
         <div class="contact-links reveal">
           <a class="btn solid lg" href="mailto:etyagi2@illinois.edu">etyagi2@illinois.edu</a>
-          <a class="btn lg" href="https://www.linkedin.com/in/eklavya-tyagi-32b320278/" target="_blank" rel="noreferrer">LinkedIn →</a>
-          <a class="btn lg" href="https://github.com/Eklavya17/" target="_blank" rel="noreferrer"><span class="code">&lt;/&gt;</span> GitHub →</a>
+          <a class="btn lg" href="https://www.linkedin.com/in/eklavya-tyagi-32b320278/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="btn lg" href="https://github.com/Eklavya17/" target="_blank" rel="noreferrer"><span class="code">&lt;/&gt;</span> GitHub</a>
         </div>
       </div>
     </section>
@@ -598,118 +518,59 @@
     <div class="wrap"><span>© 2026 Eklavya Tyagi</span><span>Urbana-Champaign, IL</span></div>
   </footer>
 
-  <!-- slide viewer -->
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-box">
-      <div class="modal-bar">
-        <h3 id="modal-title"></h3>
-        <div class="acts">
-          <a class="btn" id="modal-open" target="_blank" rel="noreferrer">Open in new tab ↗</a>
-          <button class="btn close" id="modal-close" aria-label="Close">Close ✕</button>
-        </div>
-      </div>
-      <div class="modal-frame"><iframe id="modal-iframe" title="Slides" allowfullscreen loading="lazy"></iframe></div>
-    </div>
-  </div>
-
-  <script>
-  /* =====================================================================
-     PRESENTATIONS: edit this list to add your decks.
-     Each entry:
-       title    – deck title
-       venue    – where / for what (course, lab meeting, pitch…)
-       date     – free text, e.g. "Nov 2026"
-       category – used for the filter buttons (e.g. "Research", "Course", "Pitch")
-       summary  – one or two sentences
-       slides   – link to the deck. Google Slides "Publish to web" embed link,
-                  a PDF in this repo (e.g. "slides/nlip-guard.pdf"), or any URL.
-       cover    – OPTIONAL image path (e.g. "slides/nlip-guard.png", 16:9).
-                  Leave it out and a styled cover is generated from the title.
-     The three entries below are EXAMPLES — replace them with your real decks.
-     ===================================================================== */
-  const PRESENTATIONS = [
-    {
-      title: "NLIP Guard: Securing Agent-to-Agent Communication",
-      venue: "Course project presentation",
-      date: "Fall 2026",
-      category: "Research",
-      summary: "Threat model, experiment design, and defenses compared for forged-authority attacks over NLIP.",
-      slides: "" // e.g. "https://docs.google.com/presentation/d/e/XXXX/embed?start=false&loop=false"
-    },
-    {
-      title: "Hook, Hold, Swipe",
-      venue: "CS 598 project proposal",
-      date: "Fall 2026",
-      category: "Course",
-      summary: "Research questions and study design for attention and retention in short-form video.",
-      slides: ""
-    },
-    {
-      title: "Coren: AI Search Visibility",
-      venue: "Product pitch",
-      date: "2026",
-      category: "Pitch",
-      summary: "Why brands are invisible in AI answers, and how Coren measures and fixes it.",
-      slides: ""
-    }
-  ];
-
-  (function () {
-    const palettes = [["#2f5a3e", "#1f2f25"], ["#15181a", "#3d4341"], ["#7a5600", "#3b2a00"], ["#3a4f63", "#1b2733"]];
-    const grid = document.getElementById("pres-grid");
-    const filters = document.getElementById("filters");
-    const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
-    PRESENTATIONS.forEach((p, i) => {
-      const [c1, c2] = palettes[i % palettes.length];
-      const cover = p.cover
-        ? `<img src="${esc(p.cover)}" alt="" loading="lazy">`
-        : `<div class="deck-auto" style="--c1:${c1};--c2:${c2}"><div class="s"><span>${esc(p.category)}</span><span>${String(i + 1).padStart(2, "0")}</span></div><div class="t">${esc(p.title)}</div><div class="s"><span>Eklavya Tyagi</span><span>${esc(p.date)}</span></div></div>`;
-      const el = document.createElement("button");
-      el.className = "deck reveal";
-      el.dataset.cat = p.category;
-      el.innerHTML = `<div class="deck-cover">${cover}<span class="deck-play">▶</span></div>
-        <div class="deck-body"><div class="meta">${esc(p.date)} · ${esc(p.venue)}</div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>
-        <span class="tag ${p.slides ? "status" : ""}">${p.slides ? "View slides →" : "Slides coming soon"}</span></div>`;
-      el.addEventListener("click", () => openDeck(p));
-      grid.appendChild(el);
-    });
-
-    const cats = ["All", ...new Set(PRESENTATIONS.map(p => p.category))];
-    cats.forEach((c, i) => {
-      const b = document.createElement("button");
-      b.textContent = c; if (i === 0) b.classList.add("on");
-      b.addEventListener("click", () => {
-        filters.querySelectorAll("button").forEach(x => x.classList.remove("on")); b.classList.add("on");
-        grid.querySelectorAll(".deck").forEach(d => d.hidden = !(c === "All" || d.dataset.cat === c));
-      });
-      filters.appendChild(b);
-    });
-
-    const modal = document.getElementById("modal"), frame = document.getElementById("modal-iframe");
-    function embedUrl(u) {
-      // turn a normal Google Slides link into an embeddable one
-      const m = u.match(/docs\.google\.com\/presentation\/d\/([^/]+)/);
-      if (m && !/\/embed/.test(u) && !/\/d\/e\//.test(u)) return `https://docs.google.com/presentation/d/${m[1]}/embed?start=false&loop=false`;
-      return u;
-    }
-    function openDeck(p) {
-      if (!p.slides) return;
-      document.getElementById("modal-title").textContent = p.title;
-      document.getElementById("modal-open").href = p.slides;
-      frame.src = embedUrl(p.slides);
-      modal.classList.add("open"); document.body.style.overflow = "hidden";
-    }
-    function close() { modal.classList.remove("open"); frame.src = "about:blank"; document.body.style.overflow = ""; }
-    document.getElementById("modal-close").addEventListener("click", close);
-    modal.addEventListener("click", e => { if (e.target === modal) close(); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
-  })();
-
+<dialog id="viewer" aria-labelledby="viewerTitle">
+<header><h3 id="viewerTitle"></h3><button id="zoom" class="btn">Zoom in</button><button id="closeDoc" class="btn solid" autofocus>Close</button></header>
+<div id="stage" tabindex="0"><img id="current" alt=""></div>
+<div class="controls"><button id="prev" class="btn">Previous</button><output aria-live="polite" id="count"></output><button id="next" class="btn">Next</button></div>
+</dialog>
+<script>
+const titles={"repo": "RepoBridge", "attention": "Hook, Hold, Swipe", "sidequests": "SideQuests", "adi": "ADI Guard", "commerce": "Data Injection in Commerce Agents", "nlip": "NLIP Guard", "debug": "RepoBridge", "swipe": "Hook, Hold, Swipe", "protocol": "ProtocolGuard", "vulagent": "VulAgent", "netflix": "Open Connect Everywhere"};
+const $=s=>document.querySelector(s);
+const menu=$('#menu'), nav=$('#sections');
+function toggleMenu(open){nav.classList.toggle('expanded',open);menu.setAttribute('aria-expanded',String(open))}
+menu.onclick=()=>toggleMenu(!nav.classList.contains('expanded'));
+document.addEventListener('click',e=>{if(e.target!==menu)toggleMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('[data-filter]').forEach(n=>{n.classList.toggle('on',n===b);n.setAttribute('aria-pressed',String(n===b))});
+ document.querySelectorAll('.deck').forEach(n=>n.hidden=b.dataset.filter!=='all'&&b.dataset.filter!==n.dataset.group)
+});
+const dialog=$('#viewer'),stage=$('#stage'),pic=$('#current');
+let docs,key,at;
+function zoom(on){
+ stage.classList.toggle('zoom',on);
+ $('#zoom').textContent=on?'Fit page':'Zoom in';
+ stage.scrollTo(0,0)
+}
+function show(i){
+ if(i<0||i>=docs[key].length)return;
+ at=i;pic.src=docs[key][i];
+ let type=['adi','commerce','repo','attention','sidequests'].includes(key)?'Page':'Slide';
+ $('#count').textContent=type+' '+(i+1)+' / '+docs[key].length;
+ pic.alt=titles[key]+', '+$('#count').textContent;
+ $('#prev').disabled=i===0;$('#next').disabled=i===docs[key].length-1;stage.scrollTo(0,0)
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ docs=JSON.parse($('#pages').textContent);
+ document.querySelectorAll('[data-cover]').forEach(n=>n.src=docs[n.dataset.cover][0]);
+ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
+  key=b.dataset.open;$('#viewerTitle').textContent=titles[key];zoom(false);show(0);dialog.showModal()
+ })
+});
+$('#closeDoc').onclick=()=>dialog.close();
+$('#next').onclick=()=>show(at+1);$('#prev').onclick=()=>show(at-1);
+$('#zoom').onclick=pic.onclick=()=>zoom(!stage.classList.contains('zoom'));
+dialog.onkeydown=e=>{if(stage.classList.contains('zoom'))return;
+ if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+  e.preventDefault();show(({ArrowLeft:at-1,ArrowRight:at+1,Home:0,End:docs[key].length-1})[e.key])
+ }};
+let start;
+stage.ontouchstart=e=>{start=e.touches[0].clientX};
+stage.ontouchend=e=>{let delta=start-e.changedTouches[0].clientX;if(!stage.classList.contains('zoom')&&Math.abs(delta)>60)show(at+Math.sign(delta))};
   /* duplicate marquee content so the loop is seamless */
   document.querySelectorAll(".marquee-track").forEach(t => { t.innerHTML += t.innerHTML; });
 
-  /* statement: words light up as you scroll */
+  /* statement */
   (function () {
     const p = document.getElementById("statement");
     p.innerHTML = p.textContent.split(" ").map(w => `<span class="dim">${w}</span>`).join(" ");
@@ -732,7 +593,8 @@
       const h = document.documentElement;
       bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
       header.classList.toggle("scrolled", h.scrollTop > 40);
-      let idx = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) idx = i; });
+      let idx = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < Math.min(innerHeight * .4, 160)) idx = i; });
+      if (h.scrollTop + h.clientHeight >= h.scrollHeight - 1) idx = links.length - 1;
       links.forEach((a, i) => a.classList.toggle("active", i === idx));
     }
     addEventListener("scroll", tick, { passive: true }); tick();
@@ -743,6 +605,158 @@
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
     document.querySelectorAll(".reveal").forEach(el => io.observe(el));
   })();
-  </script>
-</body>
-</html>
+
+</script><script id="pages" type="application/json">{
+  "adi": [
+    "assets/portfolio/adi/01.webp",
+    "assets/portfolio/adi/02.webp",
+    "assets/portfolio/adi/03.webp",
+    "assets/portfolio/adi/04.webp",
+    "assets/portfolio/adi/05.webp",
+    "assets/portfolio/adi/06.webp",
+    "assets/portfolio/adi/07.webp",
+    "assets/portfolio/adi/08.webp",
+    "assets/portfolio/adi/09.webp",
+    "assets/portfolio/adi/10.webp",
+    "assets/portfolio/adi/11.webp"
+  ],
+  "commerce": [
+    "assets/portfolio/commerce/01.webp",
+    "assets/portfolio/commerce/02.webp",
+    "assets/portfolio/commerce/03.webp",
+    "assets/portfolio/commerce/04.webp",
+    "assets/portfolio/commerce/05.webp",
+    "assets/portfolio/commerce/06.webp"
+  ],
+  "repo": [
+    "assets/portfolio/repo/01.webp",
+    "assets/portfolio/repo/02.webp",
+    "assets/portfolio/repo/03.webp",
+    "assets/portfolio/repo/04.webp",
+    "assets/portfolio/repo/05.webp"
+  ],
+  "attention": [
+    "assets/portfolio/attention/01.webp",
+    "assets/portfolio/attention/02.webp",
+    "assets/portfolio/attention/03.webp",
+    "assets/portfolio/attention/04.webp",
+    "assets/portfolio/attention/05.webp",
+    "assets/portfolio/attention/06.webp",
+    "assets/portfolio/attention/07.webp",
+    "assets/portfolio/attention/08.webp",
+    "assets/portfolio/attention/09.webp"
+  ],
+  "sidequests": [
+    "assets/portfolio/sidequests/01.webp",
+    "assets/portfolio/sidequests/02.webp",
+    "assets/portfolio/sidequests/03.webp",
+    "assets/portfolio/sidequests/04.webp",
+    "assets/portfolio/sidequests/05.webp",
+    "assets/portfolio/sidequests/06.webp",
+    "assets/portfolio/sidequests/07.webp",
+    "assets/portfolio/sidequests/08.webp",
+    "assets/portfolio/sidequests/09.webp",
+    "assets/portfolio/sidequests/10.webp",
+    "assets/portfolio/sidequests/11.webp",
+    "assets/portfolio/sidequests/12.webp"
+  ],
+  "nlip": [
+    "assets/portfolio/nlip/01.webp",
+    "assets/portfolio/nlip/02.webp",
+    "assets/portfolio/nlip/03.webp",
+    "assets/portfolio/nlip/04.webp",
+    "assets/portfolio/nlip/05.webp",
+    "assets/portfolio/nlip/06.webp",
+    "assets/portfolio/nlip/07.webp",
+    "assets/portfolio/nlip/08.webp"
+  ],
+  "debug": [
+    "assets/portfolio/debug/01.webp",
+    "assets/portfolio/debug/02.webp",
+    "assets/portfolio/debug/03.webp",
+    "assets/portfolio/debug/04.webp",
+    "assets/portfolio/debug/05.webp",
+    "assets/portfolio/debug/06.webp",
+    "assets/portfolio/debug/07.webp",
+    "assets/portfolio/debug/08.webp",
+    "assets/portfolio/debug/09.webp",
+    "assets/portfolio/debug/10.webp",
+    "assets/portfolio/debug/11.webp",
+    "assets/portfolio/debug/12.webp"
+  ],
+  "swipe": [
+    "assets/portfolio/swipe/01.webp",
+    "assets/portfolio/swipe/02.webp",
+    "assets/portfolio/swipe/03.webp",
+    "assets/portfolio/swipe/04.webp",
+    "assets/portfolio/swipe/05.webp",
+    "assets/portfolio/swipe/06.webp",
+    "assets/portfolio/swipe/07.webp",
+    "assets/portfolio/swipe/08.webp",
+    "assets/portfolio/swipe/09.webp",
+    "assets/portfolio/swipe/10.webp",
+    "assets/portfolio/swipe/11.webp",
+    "assets/portfolio/swipe/12.webp",
+    "assets/portfolio/swipe/13.webp",
+    "assets/portfolio/swipe/14.webp",
+    "assets/portfolio/swipe/15.webp",
+    "assets/portfolio/swipe/16.webp",
+    "assets/portfolio/swipe/17.webp",
+    "assets/portfolio/swipe/18.webp"
+  ],
+  "vulagent": [
+    "assets/portfolio/vulagent/01.webp",
+    "assets/portfolio/vulagent/02.webp",
+    "assets/portfolio/vulagent/03.webp",
+    "assets/portfolio/vulagent/04.webp",
+    "assets/portfolio/vulagent/05.webp",
+    "assets/portfolio/vulagent/06.webp",
+    "assets/portfolio/vulagent/07.webp",
+    "assets/portfolio/vulagent/08.webp",
+    "assets/portfolio/vulagent/09.webp",
+    "assets/portfolio/vulagent/10.webp",
+    "assets/portfolio/vulagent/11.webp",
+    "assets/portfolio/vulagent/12.webp",
+    "assets/portfolio/vulagent/13.webp",
+    "assets/portfolio/vulagent/14.webp",
+    "assets/portfolio/vulagent/15.webp",
+    "assets/portfolio/vulagent/16.webp"
+  ],
+  "protocol": [
+    "assets/portfolio/protocol/01.webp",
+    "assets/portfolio/protocol/02.webp",
+    "assets/portfolio/protocol/03.webp",
+    "assets/portfolio/protocol/04.webp",
+    "assets/portfolio/protocol/05.webp",
+    "assets/portfolio/protocol/06.webp",
+    "assets/portfolio/protocol/07.webp",
+    "assets/portfolio/protocol/08.webp",
+    "assets/portfolio/protocol/09.webp",
+    "assets/portfolio/protocol/10.webp",
+    "assets/portfolio/protocol/11.webp",
+    "assets/portfolio/protocol/12.webp",
+    "assets/portfolio/protocol/13.webp",
+    "assets/portfolio/protocol/14.webp"
+  ],
+  "netflix": [
+    "assets/portfolio/netflix/01.webp",
+    "assets/portfolio/netflix/02.webp",
+    "assets/portfolio/netflix/03.webp",
+    "assets/portfolio/netflix/04.webp",
+    "assets/portfolio/netflix/05.webp",
+    "assets/portfolio/netflix/06.webp",
+    "assets/portfolio/netflix/07.webp",
+    "assets/portfolio/netflix/08.webp",
+    "assets/portfolio/netflix/09.webp",
+    "assets/portfolio/netflix/10.webp",
+    "assets/portfolio/netflix/11.webp",
+    "assets/portfolio/netflix/12.webp",
+    "assets/portfolio/netflix/13.webp",
+    "assets/portfolio/netflix/14.webp",
+    "assets/portfolio/netflix/15.webp",
+    "assets/portfolio/netflix/16.webp",
+    "assets/portfolio/netflix/17.webp",
+    "assets/portfolio/netflix/18.webp",
+    "assets/portfolio/netflix/19.webp"
+  ]
+}</script></body></html>
