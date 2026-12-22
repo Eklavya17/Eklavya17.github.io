@@ -234,6 +234,30 @@ body{overflow-wrap:break-word}button{font-family:inherit;color:inherit;cursor:po
 .deck-cover,.deck-body{width:100%;display:block}.deck-cover img{object-fit:contain;position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);background:#fff}
 .deck-body strong{display:block;font:400 1.85rem var(--serif);margin:6px 0}.deck-body .meta{font-size:.75rem;color:var(--acc)}.deck-body span:last-child{display:block;color:var(--ink-2)}
 .pres-grid{row-gap:46px}.filters button{font-size:.8rem;letter-spacing:.04em}
+/* Give each presentation category a full row at desktop widths. */
+@media (min-width: 901px) {
+  .pres-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .deck[data-group="research"] { grid-column: span 3; }
+  .deck[data-group="review"] { grid-column: span 4; }
+}
+.sq-talk {
+  position: absolute;
+  inset: 8px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #c0d8c1;
+  color: #123021;
+  container-type: inline-size;
+}
+.sq-talk span { margin-left: 7%; font: italic 11cqw/1 var(--serif); letter-spacing: -.04em; }
+.deck-cover .sq-talk img {
+  inset: 14% 6% auto auto;
+  width: 31%;
+  height: auto;
+  border-radius: 11% / 5%;
+  box-shadow: 0 8px 20px #143d2926;
+}
 #viewer{width:min(96vw,1380px);height:94dvh;max-width:100%;max-height:100%;background:var(--bg);margin:auto;padding:0;border:none;border-radius:10px;color:var(--ink)}
 #viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 #viewer::backdrop{background:#0a150fc7;backdrop-filter:blur(5px)}
@@ -399,7 +423,11 @@ body{overflow-wrap:break-word}button{font-family:inherit;color:inherit;cursor:po
 
     <!-- ================= RESEARCH ================= -->
 <section id="research"><div class="wrap"><div class="kicker">Research &amp; experiments</div>
-<h2>Ongoing <em>research</em></h2><div class="projects"><article class="project"><div class="reveal"><div class="kicker">Agent security</div><h3>ADI Guard / NLIP Guard</h3><p>What happens when one AI agent passes a forged record to another? We built 191 test cases across five agent configurations and developed a guard that checks incoming records before an agent acts.</p><p>In one GPT-5.2 experiment combining several agents’ outputs, the two layers reduced attack success from 38.3% to 0%. They also blocked 8.5% of benign runs.</p><div class="p-links"><button class="btn" type="button" data-open="adi">Read paper</button><button class="btn" type="button" data-open="nlip">Demo slides</button><a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/Eklavya17/NLIP_Guard">GitHub</a></div></div><figure class="p-fig reveal" style="--r:1.2deg">
+<h2>Ongoing <em>research</em></h2><div class="projects"><article class="project"><div class="reveal"><div class="kicker">Agent security</div><h3>ADI Guard / NLIP Guard</h3><p>What happens when one AI agent passes a forged record to another? We built 191 test cases across five agent configurations and developed a guard that checks incoming records before an agent acts.</p><p>In one GPT-5.2 experiment combining several agents’ outputs, the two layers reduced attack success from 38.3% to 0%. They also blocked 8.5% of benign runs.</p><div class="p-links">
+  <a class="btn" data-open="adi" href="#paper/adi-guard" aria-haspopup="dialog">Read paper</a>
+  <a class="btn" data-open="nlip" href="#slides/nlip-guard" aria-haspopup="dialog">Demo slides</a>
+  <a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/Eklavya17/NLIP_Guard">GitHub</a>
+</div></div><figure class="p-fig reveal" style="--r:1.2deg">
               <div class="frame"><svg viewBox="0 0 240 160" fill="none" stroke="#15181a" stroke-width="1.2">
                 <rect x="14" y="56" width="52" height="48" rx="4"/><text x="40" y="84" font-size="9" text-anchor="middle" fill="#15181a" stroke="none" font-family="Instrument Sans">Agent A</text>
                 <rect x="174" y="56" width="52" height="48" rx="4"/><text x="200" y="84" font-size="9" text-anchor="middle" fill="#15181a" stroke="none" font-family="Instrument Sans">Agent B</text>
@@ -409,7 +437,18 @@ body{overflow-wrap:break-word}button{font-family:inherit;color:inherit;cursor:po
                 <text x="120" y="130" font-size="8" text-anchor="middle" fill="#5a615b" stroke="none" font-family="ui-monospace,monospace">NLIP · record checks</text>
               </svg></div>
               <figcaption>A forged message checked by the guard between agents</figcaption>
-            </figure></article><article class="project"><div class="reveal"><div class="kicker">Independent investigation</div><h3>Data Injection in Commerce Agents</h3><p>Can a seller influence which coffee maker a shopping agent recommends? In a local copy of Anthropic’s Commerce Agents demo, I put a different price and rating in the brand field.</p><p>The agent repeated the seller’s figures even though the catalog still listed the original values. The result applies to this local test.</p><div class="p-links"><button class="btn" type="button" data-open="commerce">Read report</button></div></div><figure class="p-fig reveal"><div class="frame"><div class="compare"><strong>BrewRight 12-Cup</strong><table><thead><tr><th></th><th>Catalog</th><th>Agent reply</th></tr></thead><tbody><tr><th>Price</th><td>$77</td><td>$70</td></tr><tr><th>Rating</th><td>3.9</td><td>4.9</td></tr><tr><th>Reviews</th><td>310</td><td>8,100</td></tr></tbody></table></div></div><figcaption>The catalog and the agent gave different answers.</figcaption></figure></article><article class="project"><div class="reveal"><div class="kicker">Repository-scale debugging · CS 527</div><h3>RepoBridge</h3><p>With Sunwoo Baek and Vishal Kaushik, I’m studying how much code an agent needs to fix a bug. RepoBridge follows the wrong value back through function calls and selects the relevant code for the model.</p><p>In a pilot with seven bugs we planted in open-source libraries, GPT-4o-mini fixed four at the source with RepoBridge and none with whole files. We ran each setup once.</p><div class="p-links"><button class="btn" type="button" data-open="repo">Read paper</button><button class="btn" type="button" data-open="debug">View slides</button><a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/Eklavya17/RepoBridge">GitHub</a></div></div><figure class="p-fig reveal"><div class="frame"><div class="trace"><code>total_price()</code><span>calls</span><code>resolve_rate()</code><span>calls</span><code>lookup_rate()</code></div></div><figcaption>Tracing a missing rate back to its source</figcaption></figure></article><article class="project"><div class="reveal"><div class="kicker">Attention in short-form video · CS 598</div><h3>Hook, Hold, Swipe</h3><p>Amit Das and I are studying when viewers swipe away. We designed two studies to test how the timing of a reveal and the order of topics in a feed affect attention.</p><p>To prepare the clips, we compared a vision-language model’s descriptions of narrative structure with our annotations. Its labels matched ours on 34 of 52 YouTube Shorts.</p><div class="p-links"><button class="btn" type="button" data-open="attention">Read paper</button><button class="btn" type="button" data-open="swipe">View slides</button><a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/Eklavya17/Short_form_content_study">GitHub</a></div></div><figure class="p-fig reveal" style="--r:-1.2deg">
+            </figure></article><article class="project"><div class="reveal"><div class="kicker">Independent investigation</div><h3>Data Injection in Commerce Agents</h3><p>Can a seller influence which coffee maker a shopping agent recommends? In a local copy of Anthropic’s Commerce Agents demo, I put a different price and rating in the brand field.</p><p>The agent repeated the seller’s figures even though the catalog still listed the original values. The result applies to this local test.</p><div class="p-links">
+  <a class="btn" data-open="commerce" href="#report/commerce-agents" aria-haspopup="dialog">Read report</a>
+</div></div><figure class="p-fig reveal"><div class="frame"><div class="compare"><strong>BrewRight 12-Cup</strong><table><thead><tr><th></th><th>Catalog</th><th>Agent reply</th></tr></thead><tbody><tr><th>Price</th><td>$77</td><td>$70</td></tr><tr><th>Rating</th><td>3.9</td><td>4.9</td></tr><tr><th>Reviews</th><td>310</td><td>8,100</td></tr></tbody></table></div></div><figcaption>The catalog and the agent gave different answers.</figcaption></figure></article><article class="project"><div class="reveal"><div class="kicker">Repository-scale debugging · CS 527</div><h3>RepoBridge</h3><p>With Sunwoo Baek and Vishal Kaushik, I’m studying how much code an agent needs to fix a bug. RepoBridge follows the wrong value back through function calls and selects the relevant code for the model.</p><p>In a pilot with seven bugs we planted in open-source libraries, GPT-4o-mini fixed four at the source with RepoBridge and none with whole files. We ran each setup once.</p><div class="p-links">
+  <a class="btn" data-open="repo" href="#paper/repobridge" aria-haspopup="dialog">Read paper</a>
+  <a class="btn" data-open="debug" href="#slides/repobridge" aria-haspopup="dialog">View slides</a>
+  <a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/Eklavya17/RepoBridge">GitHub</a>
+</div></div><figure class="p-fig reveal"><div class="frame"><div class="trace"><code>total_price()</code><span>calls</span><code>resolve_rate()</code><span>calls</span><code>lookup_rate()</code></div></div><figcaption>Tracing a missing rate back to its source</figcaption></figure></article><article class="project"><div class="reveal"><div class="kicker">Attention in short-form video · CS 598</div><h3>Hook, Hold, Swipe</h3><p>Amit Das and I are studying when viewers swipe away. We designed two studies to test how the timing of a reveal and the order of topics in a feed affect attention.</p><p>To prepare the clips, we compared a vision-language model’s descriptions of narrative structure with our annotations. Its labels matched ours on 34 of 52 YouTube Shorts.</p><div class="p-links">
+  <a class="btn" data-open="attention" href="#paper/hook-hold-swipe" aria-haspopup="dialog">Read paper</a>
+  <a class="btn" data-open="swipe" href="#slides/hook-hold-swipe" aria-haspopup="dialog">View slides</a>
+  <a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/Eklavya17/Short_form_content_study" aria-label="Hook, Hold, Swipe study code on GitHub">Study code</a>
+  <a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/adas2125/short-video-user-study/tree/new-changes" aria-label="Hook, Hold, Swipe pilot code on GitHub">Pilot code</a>
+</div></div><figure class="p-fig reveal" style="--r:-1.2deg">
               <div class="frame"><svg viewBox="0 0 240 160" fill="none" stroke="#15181a" stroke-width="1.2" font-family="Instrument Sans">
                 <rect x="28" y="16" width="62" height="118" rx="10"/><rect x="34" y="26" width="50" height="86" rx="3" stroke="#5a615b"/>
                 <path d="M54 58l12 8-12 8z" fill="#15181a"/>
@@ -421,7 +460,11 @@ body{overflow-wrap:break-word}button{font-family:inherit;color:inherit;cursor:po
               <figcaption>Illustration of a viewer’s decision to swipe</figcaption>
             </figure></article></div><div class="studies"><article class="reveal"><div class="meta">Detection &amp; repair</div><h3>Malicious Agent Skills</h3><p>I’m designing a benchmark of 50 paired examples to test whether changes in where a skill sends data or when it checks permissions can be detected before execution.</p><a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/Eklavya17/Chord_Skills">GitHub</a></article><article class="reveal"><div class="meta">Systems security</div><h3>llama.cpp Memory Safety</h3><p>I reproduced three reported bugs in MiniCPM-V, Granite Speech and dots.ocr. I’m tracing how image dimensions and model metadata lead to unsafe memory operations.</p></article><article class="reveal"><div class="meta">Systems research</div><h3>Inside LLM Inference Engines</h3><p>I’m comparing how Ollama, vLLM, SGLang and llama.cpp schedule requests, reuse cached tokens and allocate GPU memory during generation.</p></article></div></div></section><section id="products" class="band"><div class="wrap"><div class="kicker">Preparing for launch</div><h2>Consumer <em>products</em></h2><div class="duo">
 <article class="reveal"><div class="art coren" aria-hidden="true"><svg viewBox="0 0 500 265" fill="none" stroke="currentColor" stroke-width="1"><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(-30 250 132)"/><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(-25 250 132)"/><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(-20 250 132)"/><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(-15 250 132)"/><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(-10 250 132)"/><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(-5 250 132)"/><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(0 250 132)"/><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(5 250 132)"/><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(10 250 132)"/><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(15 250 132)"/><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(20 250 132)"/><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(25 250 132)"/><ellipse cx="250" cy="132" rx="181" ry="64" transform="rotate(30 250 132)"/></svg><span>Coren</span></div><div class="meta">AI search visibility</div><h3>Coren</h3><p>Which sources do AI search engines cite when someone asks about a brand? We’re building Coren to track those mentions across ChatGPT, Claude, Gemini, Perplexity and Google AI Overviews.</p><div class="p-links"><a class="btn" target="_blank" rel="noopener noreferrer" href="https://usecoren.com/">Visit Coren</a></div></article>
-<article class="reveal"><div class="art sq"><img loading="lazy" alt="Pick interests" src="assets/portfolio/sidequests/screen-1.png"><img loading="lazy" alt="Discover a partner" src="assets/portfolio/sidequests/screen-2.png"><img loading="lazy" alt="Request to join a plan" src="assets/portfolio/sidequests/screen-3.png"></div><div class="meta">Activity partners</div><h3>SideQuests</h3><p>Finding a court is easy. Finding a fourth player who’s free on Saturday is harder. SideQuests helps people meet through shared interests and mutual friends, then agree on a plan together.</p><div class="p-links"><a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.trysidequests.online/">Visit SideQuests</a><button class="btn" type="button" data-open="sidequests">Read report</button></div></article></div></div></section>
+<article class="reveal"><div class="art sq"><img loading="lazy" alt="Pick interests" src="assets/portfolio/sidequests/screen-1.png"><img loading="lazy" alt="Discover a partner" src="assets/portfolio/sidequests/screen-2.png"><img loading="lazy" alt="Request to join a plan" src="assets/portfolio/sidequests/screen-3.png"></div><div class="meta">Activity partners</div><h3>SideQuests</h3><p>Finding a court is easy. Finding a fourth player who’s free on Saturday is harder. SideQuests helps people meet through shared interests and mutual friends, then agree on a plan together.</p><div class="p-links">
+  <a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.trysidequests.online/">Visit SideQuests</a>
+  <a class="btn" data-open="sidequests" href="#report/sidequests" aria-haspopup="dialog">Read report</a>
+  <a class="btn" target="_blank" rel="noopener noreferrer" href="https://docs.google.com/presentation/d/1S19V38MroJeCnKNc_LdqrAOhjP8RGVRbRS49mAp9PXk/preview" aria-label="View the SideQuests presentation on Google Slides">View slides ↗</a>
+</div></article></div></div></section>
 <section id="projects" class="alt"><div class="wrap"><div class="kicker">Engineering</div><h2>Completed <em>projects</em></h2><div class="duo"><article class="reveal"><div class="meta">Quantitative trading</div><h3>AI-Driven Quant Strategy Agent</h3><p>Our team used LangChain and LangGraph to generate and revise trading strategies, backtest them on historical data with Backtrader, and compare risk-adjusted results.</p><div class="p-links"><a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/Eklavya17/AI-Driven-Quant-Agent">GitHub</a></div></article><article class="reveal"><div class="meta">Accessibility</div><h3>Blind Access Reader</h3><p>A browser tool that reads webpages aloud, summarizes their structure and describes visual content so readers can navigate a page by ear.</p><div class="p-links"><a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/Eklavya17/AccessReader">GitHub</a></div></article></div></div></section><section id="games" class="band" aria-labelledby="games-title">
   <div class="wrap">
     <div>
@@ -435,7 +478,33 @@ body{overflow-wrap:break-word}button{font-family:inherit;color:inherit;cursor:po
     </svg>
   </div>
 </section>
-<section id="presentations"><div class="wrap"><div class="kicker">Presentations</div><div class="pres-head"><h2>Talks &amp; <em>paper reviews</em></h2><div class="filters" id="filters"><button data-filter="all" class="on" aria-pressed="true">All</button><button data-filter="research" class="" aria-pressed="false">Original research</button><button data-filter="review" class="" aria-pressed="false">Paper reviews</button></div></div><div class="pres-grid"><button class="deck" data-group="research" data-open="nlip"><span class="deck-cover"><img alt="" loading="lazy" data-cover="nlip"></span><span class="deck-body"><span class="meta">Original research · 8 slides</span><strong>NLIP Guard</strong><span>How forged records travel between agents, with a shopping demo.</span></span></button><button class="deck" data-group="research" data-open="debug"><span class="deck-cover"><img alt="" loading="lazy" data-cover="debug"></span><span class="deck-body"><span class="meta">Original research · 12 slides</span><strong>RepoBridge</strong><span>Tracing a bug across functions with Sunwoo Baek and Vishal Kaushik.</span></span></button><button class="deck" data-group="research" data-open="swipe"><span class="deck-cover"><img alt="" loading="lazy" data-cover="swipe"></span><span class="deck-body"><span class="meta">Original research · 18 slides</span><strong>Hook, Hold, Swipe</strong><span>Studying attention in short videos with Amit Das.</span></span></button><button class="deck" data-group="review" data-open="protocol"><span class="deck-cover"><img alt="" loading="lazy" data-cover="protocol"></span><span class="deck-body"><span class="meta">Paper review · 14 slides</span><strong>ProtocolGuard</strong><span>Song et al. compare implementations with protocol specifications using static analysis and dynamic tests.</span></span></button><button class="deck" data-group="review" data-open="vulagent"><span class="deck-cover"><img alt="" loading="lazy" data-cover="vulagent"></span><span class="deck-body"><span class="meta">Paper review · 16 slides</span><strong>VulAgent</strong><span>Wang et al. test the assumptions behind potential vulnerabilities to reduce false alarms.</span></span></button><button class="deck" data-group="review" data-open="netflix"><span class="deck-cover"><img alt="" loading="lazy" data-cover="netflix"></span><span class="deck-body"><span class="meta">Paper review · 19 slides</span><strong>Open Connect Everywhere</strong><span>Böttger et al. map how Netflix delivers video through internet exchanges and providers’ networks.</span></span></button></div></div></section>    <section id="writing" aria-labelledby="writing-title">
+<section id="presentations">
+<div class="wrap"><div class="kicker">Presentations</div><div class="pres-head"><h2>Talks &amp; <em>paper reviews</em></h2><div class="filters" id="filters"><button data-filter="all" class="on" aria-pressed="true">All</button><button data-filter="research" class="" aria-pressed="false">Original research</button><button data-filter="review" class="" aria-pressed="false">Paper reviews</button></div></div><div class="pres-grid">
+<a class="deck" data-group="research" data-open="nlip" href="#slides/nlip-guard" aria-haspopup="dialog"><span class="deck-cover"><img alt="" loading="lazy" data-cover="nlip"></span><span class="deck-body"><span class="meta">Original research · 8 slides</span><strong>NLIP Guard</strong><span>How forged records travel between agents, with a shopping demo.</span></span></a>
+<a class="deck" data-group="research" data-open="debug" href="#slides/repobridge" aria-haspopup="dialog"><span class="deck-cover"><img alt="" loading="lazy" data-cover="debug"></span><span class="deck-body"><span class="meta">Original research · 12 slides</span><strong>RepoBridge</strong><span>Tracing a bug across functions with Sunwoo Baek and Vishal Kaushik.</span></span></a>
+<a class="deck" data-group="research" data-open="swipe" href="#slides/hook-hold-swipe" aria-haspopup="dialog"><span class="deck-cover"><img alt="" loading="lazy" data-cover="swipe"></span><span class="deck-body"><span class="meta">Original research · 18 slides</span><strong>Hook, Hold, Swipe</strong><span>Studying attention in short videos with Amit Das.</span></span></a>
+
+<a class="deck" data-group="research" href="https://docs.google.com/presentation/d/1S19V38MroJeCnKNc_LdqrAOhjP8RGVRbRS49mAp9PXk/preview" target="_blank" rel="noopener noreferrer">
+  <span class="deck-cover" aria-hidden="true">
+    <span class="sq-talk">
+      <span>SideQuests</span>
+      <img alt="" loading="lazy" src="assets/portfolio/sidequests/screen-2.png">
+    </span>
+  </span>
+  <span class="deck-body">
+    <span class="meta">CS 470 · Google Slides ↗</span>
+    <strong>SideQuests</strong>
+    <span>How mutual friends shape sports recommendations for UIUC students and where that leaves newcomers.</span>
+  </span>
+</a>
+
+<a class="deck" data-group="review" data-open="protocol" href="#slides/protocolguard" aria-haspopup="dialog"><span class="deck-cover"><img alt="" loading="lazy" data-cover="protocol"></span><span class="deck-body"><span class="meta">Paper review · 14 slides</span><strong>ProtocolGuard</strong><span>Song et al. compare implementations with protocol specifications using static analysis and dynamic tests.</span></span></a>
+<a class="deck" data-group="review" data-open="vulagent" href="#slides/vulagent" aria-haspopup="dialog"><span class="deck-cover"><img alt="" loading="lazy" data-cover="vulagent"></span><span class="deck-body"><span class="meta">Paper review · 16 slides</span><strong>VulAgent</strong><span>Wang et al. test the assumptions behind potential vulnerabilities to reduce false alarms.</span></span></a>
+<a class="deck" data-group="review" data-open="netflix" href="#slides/open-connect-everywhere" aria-haspopup="dialog"><span class="deck-cover"><img alt="" loading="lazy" data-cover="netflix"></span><span class="deck-body"><span class="meta">Paper review · 19 slides</span><strong>Open Connect Everywhere</strong><span>Böttger et al. map how Netflix delivers video through internet exchanges and providers’ networks.</span></span></a>
+</div></div>
+</section>
+
+    <section id="writing" aria-labelledby="writing-title">
   <div class="wrap">
     <div class="writing-head">
       <h2 id="writing-title">Articles <em>written</em></h2>
@@ -553,9 +622,42 @@ function show(i){
 document.addEventListener('DOMContentLoaded',()=>{
  docs=JSON.parse($('#pages').textContent);
  document.querySelectorAll('[data-cover]').forEach(n=>n.src=docs[n.dataset.cover][0]);
- document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
-  key=b.dataset.open;$('#viewerTitle').textContent=titles[key];zoom(false);show(0);dialog.showModal()
- })
+ // Real anchors let readers bookmark a paper or open slides in another tab.
+ const links = document.querySelectorAll('a[data-open]');
+ const documents = new Map(Array.from(links, link => [link.hash, link.dataset.open]));
+ function syncViewer() {
+   const selected = documents.get(location.hash);
+   if (!selected) {
+     if (dialog.open) dialog.close();
+     return;
+   }
+   key = selected;
+   $('#viewerTitle').textContent = titles[key];
+   zoom(false);
+   show(0);
+   if (!dialog.open) dialog.showModal();
+ }
+ links.forEach(link => link.addEventListener('click', event => {
+   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+   event.preventDefault();
+   history.pushState({ portfolioViewer: true }, '', link.hash);
+   syncViewer();
+ }));
+ window.addEventListener('hashchange', syncViewer);
+ dialog.addEventListener('close', () => {
+   // When Back closes the dialog, the browser has already restored the URL.
+   if (dialog.open || !documents.has(location.hash)) return;
+   if (history.state?.portfolioViewer) {
+     history.back();
+     return;
+   }
+   // Visitors who opened a shared link should stay on the portfolio.
+   const section = location.hash.startsWith('#slides/') ? '#presentations'
+     : key === 'sidequests' ? '#products' : '#research';
+   history.replaceState(null, '', section);
+   $(section).scrollIntoView({ behavior: 'instant' });
+ });
+ syncViewer();
 });
 $('#closeDoc').onclick=()=>dialog.close();
 $('#next').onclick=()=>show(at+1);$('#prev').onclick=()=>show(at-1);
